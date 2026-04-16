@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Air-Sindeuda | Retribuye a la Tierra por sus Cielos Hermosos</title>
+    <meta name="description" content="Descubre cómo los cielos hermosos nos generan una deuda con la tierra. Únete a nuestras iniciativas de cuidado ambiental en Cúcuta y reduce tu impacto.">
+    <meta name="keywords" content="cuidado ambiental, sostenibilidad, medio ambiente Cúcuta, conservación de la tierra, huella ecológica">
+    <meta name="author" content="LEIDY TATIANA MORA MENDOZA">
+    
+    <meta property="og:title" content="Air-Sindeuda | Cuidado Ambiental">
+    <meta property="og:description" content="Iniciativas transparentes y acciones reales para el cuidado de nuestro entorno natural.">
+    <meta property="og:type" content="website">
+
+    <style>
+        /* Variables de marca y diseño */
+        :root {
+            --sky-blue: #0284c7;
+            --sky-light: #e0f2fe;
+            --earth-green: #166534;
+            --earth-light: #f0fdf4;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+        }
+
+        /* Reset y configuración base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--text-dark); background-color: #f9fafb; }
+        
+        /* Tipografía */
+        h1, h2, h3 { line-height: 1.2; margin-bottom: 1rem; color: var(--earth-green); }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        a { text-decoration: none; color: var(--sky-blue); transition: color 0.3s ease; }
+        a:hover { color: var(--earth-green); }
+
+        /* Componentes Globales */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .btn { display: inline-block; padding: 12px 28px; background-color: var(--sky-blue); color: var(--white); font-weight: 600; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s ease, transform 0.2s ease; text-align: center; }
+        .btn:hover { background-color: #0369a1; color: var(--white); transform: translateY(-2px); }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--sky-blue); margin: 10px auto 0; border-radius: 2px; }
+
+        /* Header */
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--earth-green); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, var(--sky-light) 0%, var(--earth-light) 100%); padding: 6rem 5%; text-align: center; border-bottom: 1px solid #d1d5db; }
+        .hero h1 { font-size: 3rem; color: var(--earth-green); max-width: 800px; margin: 0 auto 1.5rem; }
+        .hero p { font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem; }
+
+        /* Layout de Cuadrícula (Beneficios y Servicios) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 4rem 0; }
+        .card { background: var(--white); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--sky-blue); transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--sky-blue); font-size: 1.5rem; }
+
+        /* Prueba Social */
+        .social-proof { background-color: var(--earth-green); color: var(--white); padding: 4rem 5%; text-align: center; }
+        .social-proof h2, .social-proof p { color: var(--white); }
+        .stats-container { display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
+        .stat-item h4 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .stat-item p { font-size: 1rem; opacity: 0.9; }
+
+        /* Formulario y Transparencia */
+        .contact-section { padding: 5rem 5%; background: var(--white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto; }
+        .transparency-box { background: var(--earth-light); padding: 2rem; border-radius: 8px; border-left: 4px solid var(--earth-green); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 4px; font-family: inherit; font-size: 1rem; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--sky-blue); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1); }
+        .success-msg { display: none; background: #dcfce7; color: #166534; padding: 1rem; border-radius: 4px; margin-top: 1rem; font-weight: 500; }
+
+        /* Footer */
+        footer { background: var(--text-dark); color: #d1d5db; padding: 4rem 5% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid #374151; padding-bottom: 2rem; }
+        .footer-grid h4 { color: var(--white); margin-bottom: 1.5rem; font-size: 1.25rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #d1d5db; }
+        .footer-links a:hover { color: var(--white); }
+        .copyright { text-align: center; font-size: 0.875rem; }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .nav-links { display: none; /* Simplificado para móvil */ }
+            .hero h1 { font-size: 2.2rem; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .stats-container { gap: 1.5rem; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Air-Sindeuda</a>
+            <nav class="nav-links">
+                <a href="#beneficios">Propósito</a>
+                <a href="#servicios">Iniciativas</a>
+                <a href="#contacto">Únete</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Cielos hermosos que te generan deuda con la tierra</h1>
+            <p>Disfrutar de la naturaleza es un privilegio. Reconocer nuestra responsabilidad y actuar para preservarla es nuestro deber. Descubre cómo equilibrar tu impacto ambiental.</p>
+            <a href="#contacto" class="btn">Comienza tu plan de cuidado ambiental</a>
+        </div>
+    </section>
+
+    <section id="beneficios" class="container" style="padding-top: 5rem;">
+        <h2 class="section-title">¿Por qué debemos actuar?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Conciencia Real</h3>
+                <p>No se trata solo de admirar el paisaje, sino de entender que cada recurso que utilizamos tiene un costo ambiental. Fomentamos una conciencia basada en datos reales, no en alarmismo.</p>
+            </div>
+            <div class="card">
+                <h3>Equilibrio Ecológico</h3>
+                <p>Nuestras acciones diarias alteran el balance natural. Compensar nuestra huella de carbono es el primer paso para garantizar que las futuras generaciones disfruten del mismo cielo.</p>
+            </div>
+            <div class="card">
+                <h3>Comunidad Activa</h3>
+                <p>El esfuerzo individual suma, pero la acción colectiva transforma. Facilitamos espacios de aprendizaje y ejecución de proyectos sostenibles a nivel local.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="container">
+        <h2 class="section-title">Nuestra Propuesta de Valor</h2>
+        <div class="grid">
+            <div class="card" style="border-top-color: var(--earth-green);">
+                <h3 style="color: var(--earth-green);">Auditoría de Impacto</h3>
+                <p>Te ayudamos a calcular de manera honesta y transparente tu huella ecológica actual para identificar áreas de mejora inmediatas en tu cotidianidad.</p>
+            </div>
+            <div class="card" style="border-top-color: var(--earth-green);">
+                <h3 style="color: var(--earth-green);">Educación Práctica</h3>
+                <p>Proveemos guías verificables y talleres de reducción de residuos, optimización de recursos y cuidado de flora local en la región de Norte de Santander.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <div class="container">
+            <h2>Transparencia en Nuestras Acciones</h2>
+            <p>Creemos en mostrar resultados reales y compromisos medibles.</p>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h4>100%</h4>
+                    <p>Compromiso Informativo</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Cúcuta</h4>
+                    <p>Foco de Acción Local</p>
+                </div>
+                <div class="stat-item">
+                    <h4>7 Días</h4>
+                    <p>Soporte y Atención Semanal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2 class="section-title">Únete a la iniciativa ambiental hoy</h2>
+        <div class="contact-grid">
+            
+            <div class="form-wrapper">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">¿Cómo te gustaría contribuir?</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar mi solicitud de información</button>
+                    <div id="formSuccess" class="success-msg">
+                        ¡Gracias por tu interés! Hemos recibido tu mensaje y te contactaremos en breve.
+                    </div>
+                </form>
+            </div>
+
+            <div class="transparency-box">
+                <h3>Información Oficial y Transparencia</h3>
+                <p>En cumplimiento con las políticas de confianza y seguridad, presentamos nuestra información de contacto directa y verificable:</p>
+                <ul style="list-style: none; margin-top: 1.5rem;">
+                    <li style="margin-bottom: 1rem;"><strong>Responsable:</strong> LEIDY TATIANA MORA MENDOZA</li>
+                    <li style="margin-bottom: 1rem;"><strong>Sede Principal:</strong> Av. 26a #4 NORTE-57<br>Cúcuta, Norte de Santander, 540011<br>Colombia</li>
+                    <li style="margin-bottom: 1rem;"><strong>Teléfono Directo:</strong> +57 301 423 3236</li>
+                    <li style="margin-bottom: 1rem;"><strong>Correo de Soporte:</strong> warkcrystle660@gmail.com</li>
+                    <li><strong>Horario de Atención:</strong> Lunes a Domingo, de 8:00 am a 5:00 pm</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h4>Air-Sindeuda</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">Un proyecto dedicado a la concientización sobre nuestra deuda ambiental con la tierra. Operamos con total transparencia en Cúcuta, Colombia.</p>
+            </div>
+            <div>
+                <h4>Enlaces Legales</h4>
+                <ul class="footer-links">
+                    <li><a href="politica-de-privacidad.html">Política de Privacidad</a></li>
+                    <li><a href="terminos-y-condiciones.html">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <ul class="footer-links" style="font-size: 0.9rem;">
+                    <li>Email: warkcrystle660@gmail.com</li>
+                    <li>Tel: 301 423 3236</li>
+                    <li>Cúcuta, Colombia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            &copy; <span id="year"></span> Editado y operado por LEIDY TATIANA MORA MENDOZA. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function handleFormSubmit(event) {
+            event.preventDefault(); // Previene la recarga de la página
+            const btn = event.target.querySelector('button');
+            const successMsg = document.getElementById('formSuccess');
+            
+            // Simulación visual de envío seguro
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                event.target.reset();
+                btn.textContent = 'Enviar mi solicitud de información';
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                successMsg.style.display = 'block';
+                
+                // Ocultar mensaje de éxito después de 5 segundos
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
